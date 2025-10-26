@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Matrimonial Biodata Form</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body.biodata-body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .biodata-container {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 25px 40px;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      max-width: 650px;
+      width: 100%;
+      overflow-y: auto;
+      max-height: 95vh;
+    }
+
+    .form-title {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+
+    h3 {
+      color: #4a148c;
+      margin-top: 20px;
+      border-bottom: 2px solid #4a148c;
+      padding-bottom: 5px;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 2px solid #ccc;
+      font-size: 15px;
+      margin-top: 5px;
+      transition: 0.3s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #6a11cb;
+      outline: none;
+    }
+
+    .error {
+      color: red;
+      font-size: 13px;
+      display: none;
+    }
+
+    .invalid {
+      border-color: red !important;
+      background-color: #ffe6e6;
+    }
+
+    .form-buttons {
+      margin-top: 25px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    button[type="submit"] {
+      background: linear-gradient(45deg, #6a11cb, #2575fc);
+    }
+
+    button[type="submit"]:hover {
+      background: linear-gradient(45deg, #2575fc, #6a11cb);
+    }
+
+    button[type="button"] {
+      background: #ff6f61;
+    }
+
+    button[type="button"]:hover {
+      background: #e84118;
+    }
+  </style>
+</head>
+<body class="biodata-body">
+  <div class="biodata-container">
+    <h2 class="form-title">💐 Matrimonial Biodata Form 💐</h2>
+    <form id="biodataForm" onsubmit="return validateForm()">
+      
+      <h3>👤 Personal Information</h3>
+      <label>Full Name:</label>
+      <input type="text" id="fullname" placeholder="Enter full name">
+      <small class="error">Name must contain only letters and spaces.</small>
+
+      <label>Gender:</label>
+      <select id="gender">
+        <option value="">--Select--</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+      <small class="error">Please select a gender.</small>
+
+      <label>Date of Birth:</label>
+      <input type="date" id="dob">
+      <small class="error">Please enter your date of birth.</small>
+
+      <label>Religion:</label>
+      <input type="text" id="religion" placeholder="Enter religion">
+      <small class="error">Religion must contain only letters.</small>
+
+      <label>Height (cm):</label>
+      <input type="number" id="height">
+      <small class="error">Please enter a valid height.</small>
+
+      <label>Weight (kg):</label>
+      <input type="number" id="weight">
+      <small class="error">Please enter a valid weight.</small>
+
+      <label>Blood Group:</label>
+      <input type="text" id="blood" placeholder="e.g. A+, O-">
+      <small class="error">Enter valid format like A+, B-, O+.</small>
+
+      <label>Nationality:</label>
+      <input type="text" id="nationality" placeholder="e.g. Bangladeshi">
+      <small class="error">Nationality must contain only letters.</small>
+
+      <label>Marital Status:</label>
+      <select id="marital">
+        <option value="">--Select--</option>
+        <option>Single</option>
+        <option>Divorced</option>
+        <option>Widowed</option>
+      </select>
+      <small class="error">Please select marital status.</small>
+
+      <h3>🎓 Educational & Professional Details</h3>
+      <label>Highest Qualification:</label>
+      <input type="text" id="qualification" placeholder="e.g. BSc in CSE">
+      <small class="error">Please enter a valid qualification.</small>
+
+      <label>University / Institute:</label>
+      <input type="text" id="institute" placeholder="Enter institute name">
+      <small class="error">Please enter a valid institute name.</small>
+
+      <label>Occupation:</label>
+      <input type="text" id="occupation" placeholder="e.g. Software Engineer">
+      <small class="error">Please enter a valid occupation.</small>
+
+      <label>Monthly Income (BDT):</label>
+      <input type="number" id="income" placeholder="Enter monthly income">
+      <small class="error">Enter a positive amount.</small>
+
+      <h3>🏠 Family Details</h3>
+      <label>Father's Name:</label>
+      <input type="text" id="father" placeholder="Enter father's name">
+      <small class="error">Enter a valid name.</small>
+
+      <label>Father's Occupation:</label>
+      <input type="text" id="fatherOcc" placeholder="Enter father's occupation">
+
+      <label>Mother's Name:</label>
+      <input type="text" id="mother" placeholder="Enter mother's name">
+      <small class="error">Enter a valid name.</small>
+
+      <label>Mother's Occupation:</label>
+      <input type="text" id="motherOcc" placeholder="Enter mother's occupation">
+
+      <label>No. of Siblings:</label>
+      <input type="number" id="siblings" placeholder="Enter number of siblings">
+
+      <h3>💖 Partner Preferences</h3>
+      <label>Preferred Age Range:</label>
+      <input type="text" id="partnerAge" placeholder="e.g. 22 - 28">
+
+      <label>Preferred Education:</label>
+      <input type="text" id="partnerEdu" placeholder="e.g. Graduate or above">
+
+      <label>Preferred Occupation:</label>
+      <input type="text" id="partnerOcc" placeholder="e.g. Engineer, Doctor">
+
+      <h3>📞 Contact Details</h3>
+      <label>Mobile Number:</label>
+      <input type="text" id="mobile" placeholder="e.g. 01XXXXXXXXX">
+      <small class="error">Enter valid 11-digit number.</small>
+
+      <label>Email:</label>
+      <input type="email" id="email" placeholder="Enter email">
+      <small class="error">Enter valid email address.</small>
+
+      <label>Present Address:</label>
+      <textarea id="address" placeholder="Enter address"></textarea>
+      <small class="error">Address cannot be empty.</small>
+
+      <div class="form-buttons">
+        <button type="submit">Submit</button>
+        <button type="button" onclick="window.location.href='index.html'">Back to Home</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="biodata.js"></script>
+</body>
+</html>
